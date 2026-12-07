@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Campus Print Centre</string>
+    <string name="login_subtitle">Sign in as Staff Requester or Print Operator</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_sign_in">Sign In</string>
+    <string name="dashboard_title">Print Centre Dashboard</string>
+    <string name="submit_job_title">Submit Print Request</string>
+    <string name="edit_job_title">Edit Print Request</string>
+    <string name="my_jobs_title">My Print Requests</string>
+    <string name="active_jobs_title">Active Print Jobs</string>
+    <string name="cancelled_history_title">Cancelled Jobs History</string>
+    <string name="register_requester_title">Register Staff Requester</string>
+    <string name="pdf_viewer_title">Document PDF Preview</string>
+    <string name="logout">Sign Out</string>
+</resources>

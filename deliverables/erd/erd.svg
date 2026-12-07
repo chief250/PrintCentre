@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="580" fill="#f8fafc"/>
+
+  <!-- Title Bar -->
+  <rect x="0" y="0" width="1120" height="72" fill="#0f172a"/>
+  <text x="40" y="34" fill="#ffffff" font-size="22" font-weight="700">Campus Print Centre — Entity Relationship Diagram (ERD)</text>
+  <text x="40" y="56" fill="#94a3b8" font-size="13">Crow's Foot Notation | Relational MySQL Schema (InnoDB) | Soft-Delete Enabled (ON DELETE RESTRICT)</text>
+
+  <!-- USERS Entity Card -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="128" width="370" height="260" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+    <rect x="48" y="128" width="370" height="46" rx="10" fill="#1e3a8a"/>
+    <rect x="48" y="162" width="370" height="12" fill="#1e3a8a"/>
+    <text x="68" y="157" fill="#ffffff" font-size="18" font-weight="700">Users</text>
+    <text x="398" y="157" fill="#bfdbfe" font-size="12" text-anchor="end">Entity</text>
+
+    <!-- Column headers -->
+    <rect x="50" y="174" width="366" height="28" fill="#eff6ff"/>
+    <text x="64" y="193" fill="#1e3a8a" font-size="12" font-weight="700">KEY</text>
+    <text x="115" y="193" fill="#1e3a8a" font-size="12" font-weight="700">ATTRIBUTE</text>
+    <text x="265" y="193" fill="#1e3a8a" font-size="12" font-weight="700">TYPE</text>
+    <line x1="50" y1="202" x2="416" y2="202" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Rows -->
+    <text x="64" y="227" fill="#b45309" font-size="12" font-weight="700">PK</text>
+    <text x="115" y="227" fill="#0f172a" font-size="13" font-weight="700" text-decoration="underline">user_id</text>
+    <text x="265" y="227" fill="#475569" font-size="12">INT AUTO_INCREMENT</text>
+    <line x1="58" y1="238" x2="408" y2="238" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="115" y="261" fill="#0f172a" font-size="13">full_name</text>
+    <text x="265" y="261" fill="#475569" font-size="12">VARCHAR(100) NOT NULL</text>
+    <line x1="58" y1="272" x2="408" y2="272" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="64" y="295" fill="#0369a1" font-size="12" font-weight="700">UK</text>
+    <text x="115" y="295" fill="#0f172a" font-size="13" font-weight="600">username</text>
+    <text x="265" y="295" fill="#475569" font-size="12">VARCHAR(50) UNIQUE</text>
+    <line x1="58" y1="306" x2="408" y2="306" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="115" y="329" fill="#0f172a" font-size="13">password_hash</text>
+    <text x="265" y="329" fill="#475569" font-size="12">VARCHAR(255) NOT NULL</text>
+    <line x1="58" y1="340" x2="408" y2="340" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="115" y="363" fill="#0f172a" font-size="13">role</text>
+    <text x="265" y="363" fill="#475569" font-size="12">ENUM('staff_requester',</text>
+    <text x="265" y="378" fill="#475569" font-size="12">'print_operator')</text>
+  </g>
+
+  <!-- Relationship Line (1 to 0..* Crow's Foot) -->
+  <line x1="418" y1="255" x2="628" y2="255" stroke="#0f172a" stroke-width="2.5"/>
+
+  <!-- Mandatory One (||) on Users side -->
+  <line x1="432" y1="242" x2="432" y2="268" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="442" y1="242" x2="442" y2="268" stroke="#0f172a" stroke-width="2.5"/>
+
+  <!-- Zero or Many (O<) Crow's Foot on PrintRequests side -->
+  <circle cx="598" cy="255" r="7" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="605" y1="255" x2="628" y2="241" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="605" y1="255" x2="628" y2="269" stroke="#0f172a" stroke-width="2.5"/>
+
+  <!-- Relationship Pill -->
+  <rect x="466" y="218" width="114" height="28" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="523" y="237" fill="#0369a1" font-size="13" font-weight="700" text-anchor="middle">submits (1 : N)</text>
+  <text x="523" y="284" fill="#475569" font-size="11" text-anchor="middle">ON DELETE RESTRICT</text>
+  <text x="523" y="299" fill="#475569" font-size="11" text-anchor="middle">ON UPDATE CASCADE</text>
+
+  <!-- PRINT_REQUESTS Entity Card -->
+  <g filter="url(#shadow)">
+    <rect x="628" y="96" width="444" height="414" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect x="628" y="96" width="444" height="46" rx="10" fill="#0f766e"/>
+    <rect x="628" y="130" width="444" height="12" fill="#0f766e"/>
+    <text x="648" y="125" fill="#ffffff" font-size="18" font-weight="700">PrintRequests</text>
+    <text x="1052" y="125" fill="#ccfbf1" font-size="12" text-anchor="end">Entity</text>
+
+    <!-- Column headers -->
+    <rect x="630" y="142" width="440" height="28" fill="#f0fdfa"/>
+    <text x="644" y="161" fill="#0f766e" font-size="12" font-weight="700">KEY</text>
+    <text x="695" y="161" fill="#0f766e" font-size="12" font-weight="700">ATTRIBUTE</text>
+    <text x="855" y="161" fill="#0f766e" font-size="12" font-weight="700">TYPE</text>
+    <line x1="630" y1="170" x2="1070" y2="170" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Rows -->
+    <text x="644" y="194" fill="#b45309" font-size="12" font-weight="700">PK</text>
+    <text x="695" y="194" fill="#0f172a" font-size="13" font-weight="700" text-decoration="underline">request_id</text>
+    <text x="855" y="194" fill="#475569" font-size="12">INT AUTO_INCREMENT</text>
+    <line x1="638" y1="205" x2="1062" y2="205" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="644" y="227" fill="#7c3aed" font-size="12" font-weight="700">FK</text>
+    <text x="695" y="227" fill="#0f172a" font-size="13" font-weight="600">requester_id</text>
+    <text x="855" y="227" fill="#475569" font-size="12">INT NOT NULL -> Users(user_id)</text>
+    <line x1="638" y1="238" x2="1062" y2="238" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="260" fill="#0f172a" font-size="13">document_title</text>
+    <text x="855" y="260" fill="#475569" font-size="12">VARCHAR(255) NOT NULL</text>
+    <line x1="638" y1="271" x2="1062" y2="271" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="293" fill="#0f172a" font-size="13">page_count</text>
+    <text x="855" y="293" fill="#475569" font-size="12">INT NOT NULL</text>
+    <line x1="638" y1="304" x2="1062" y2="304" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="326" fill="#0f172a" font-size="13">copies</text>
+    <text x="855" y="326" fill="#475569" font-size="12">INT NOT NULL</text>
+    <line x1="638" y1="337" x2="1062" y2="337" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="359" fill="#0f172a" font-size="13">print_mode</text>
+    <text x="855" y="359" fill="#475569" font-size="12">ENUM('black_and_white', 'colour')</text>
+    <line x1="638" y1="370" x2="1062" y2="370" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="392" fill="#0f172a" font-size="13">file_path</text>
+    <text x="855" y="392" fill="#475569" font-size="12">VARCHAR(255) NOT NULL (PDF)</text>
+    <line x1="638" y1="403" x2="1062" y2="403" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="425" fill="#0f172a" font-size="13">status</text>
+    <text x="855" y="425" fill="#475569" font-size="12">ENUM('pending','in_progress','ready')</text>
+    <line x1="638" y1="436" x2="1062" y2="436" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="458" fill="#0f172a" font-size="13">created_at</text>
+    <text x="855" y="458" fill="#475569" font-size="12">DATETIME DEFAULT CURRENT_TIMESTAMP</text>
+    <line x1="638" y1="469" x2="1062" y2="469" stroke="#f1f5f9" stroke-width="1"/>
+
+    <text x="695" y="491" fill="#dc2626" font-size="13" font-weight="600">deleted_at</text>
+    <text x="855" y="491" fill="#475569" font-size="12">DATETIME NULL (NULL until cancelled)</text>
+  </g>
+
+  <!-- Legend / Rules Box -->
+  <rect x="48" y="416" width="540" height="128" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="66" y="442" fill="#0f172a" font-size="14" font-weight="700">Integrity &amp; Business Rules</text>
+  <text x="66" y="465" fill="#334155" font-size="12">• Cardinality: One User (staff_requester) submits 0 or many PrintRequests; each PrintRequest belongs to 1 User.</text>
+  <text x="66" y="486" fill="#334155" font-size="12">• Soft Delete: Cancellation sets deleted_at = NOW(); row, file_path PDF, and FK relationship are preserved.</text>
+  <text x="66" y="507" fill="#334155" font-size="12">• No Hard/Cascading Deletes: Foreign key uses ON DELETE RESTRICT ON UPDATE CASCADE.</text>
+  <text x="66" y="528" fill="#334155" font-size="12">• Workflow: pending -> in_progress -> ready (enforced server-side for print_operator only).</text>
+</svg>

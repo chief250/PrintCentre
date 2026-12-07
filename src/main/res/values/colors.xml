@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="brand_primary">#1E40AF</color>
+    <color name="brand_primary_dark">#0F172A</color>
+    <color name="brand_primary_soft">#EFF6FF</color>
+    <color name="brand_secondary">#0D9488</color>
+    <color name="brand_secondary_soft">#F0FDFA</color>
+
+    <color name="surface_bg">#F1F5F9</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E2E8F0</color>
+    <color name="chip_bg">#F8FAFC</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+
+    <color name="status_pending_bg">#FEF3C7</color>
+    <color name="status_pending_fg">#B45309</color>
+
+    <color name="status_progress_bg">#DBEAFE</color>
+    <color name="status_progress_fg">#1D4ED8</color>
+
+    <color name="status_ready_bg">#DCFCE7</color>
+    <color name="status_ready_fg">#15803D</color>
+
+    <color name="status_cancelled_bg">#FEE2E2</color>
+    <color name="status_cancelled_fg">#B91C1C</color>
+
+    <color name="danger_red">#DC2626</color>
+    <color name="danger_red_soft">#FEF2F2</color>
+</resources>
